@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S'outiller pour développer son leadership – AGIS-Développement</title>
+  <meta name="description" content="Atelier collectif de 2h pour passer de la posture de technicien à celle de leader entrepreneur. Formation animée par Anne-Sophie Piveteau, AGIS-Développement." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       VARIABLES & RESET
+    ========================================================= */
+    :root {
+      --navy:     #1E3A5F;
+      --navy-dark:#152840;
+      --coral:    #E17055;
+      --gold:     #C9A84C;
+      --anthracite: #2D3436;
+      --pearl:    #F5F6FA;
+      --white:    #FFFFFF;
+      --grey-mid: #636E72;
+      --grey-light: #DFE6E9;
+
+      --shadow-sm: 0 2px 8px rgba(30,58,95,.10);
+      --shadow-md: 0 6px 24px rgba(30,58,95,.14);
+      --shadow-lg: 0 16px 48px rgba(30,58,95,.18);
+
+      --radius:   12px;
+      --radius-sm: 6px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--anthracite);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* =========================================================
+       SKIP LINK (accessibilité)
+    ========================================================= */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--coral);
+      color: var(--white);
+      padding: .5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      z-index: 9999;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* =========================================================
+       HEADER / NAV
+    ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 2px solid var(--pearl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Logo SVG inline — reproduit la marque AGIS */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-text strong {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--navy);
+      letter-spacing: .02em;
+    }
+
+    .logo-text span {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 300;
+      font-size: .8rem;
+      color: var(--grey-mid);
+      letter-spacing: .06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: .85rem;
+      letter-spacing: .04em;
+      color: var(--navy);
+      text-transform: uppercase;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--coral);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--coral); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .btn-nav {
+      background: var(--coral);
+      color: var(--white) !important;
+      padding: .55rem 1.4rem;
+      border-radius: 50px;
+      font-size: .85rem !important;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+
+    .btn-nav::after { display: none !important; }
+    .btn-nav:hover { background: var(--navy) !important; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: .5rem;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--navy);
+      margin: 5px 0;
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #2a5298 100%);
+      color: var(--white);
+      padding: 6rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: rgba(201,168,76,.08);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(225,112,85,.07);
+      pointer-events: none;
+    }
+
+    /* Motif de points décoratif */
+    .hero-dots {
+      position: absolute;
+      top: 2rem; right: 6rem;
+      width: 180px; height: 180px;
+      background-image: radial-gradient(rgba(255,255,255,.12) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      pointer-events: none;
+      opacity: .6;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(225,112,85,.18);
+      border: 1px solid rgba(225,112,85,.4);
+      color: #FFA98A;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--coral);
+      border-radius: 50%;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .hero-tagline {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,.8);
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .meta-chip {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50px;
+      padding: .45rem 1.1rem;
+      font-size: .9rem;
+      color: rgba(255,255,255,.9);
+      font-weight: 600;
+    }
+
+    .meta-chip svg { flex-shrink: 0; }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .04em;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: var(--white);
+      border-color: var(--coral);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--coral);
+      border-color: var(--coral);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(225,112,85,.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,.5);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,.12);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       SECTIONS COMMUNES
+    ========================================================= */
+    section { padding: 5rem 1.5rem; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--grey-mid);
+      max-width: 680px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .gold-line {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 1rem 0 2rem;
+    }
+
+    /* =========================================================
+       INTENTION PÉDAGOGIQUE
+    ========================================================= */
+    .intention {
+      background: var(--pearl);
+    }
+
+    .intention-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .intention-quote {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intention-quote::before {
+      content: '"';
+      position: absolute;
+      top: -1rem;
+      left: 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: rgba(201,168,76,.15);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .intention-quote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.92);
+      position: relative;
+      z-index: 1;
+    }
+
+    .intention-quote .quote-author {
+      font-family: 'Montserrat', sans-serif;
+      font-style: normal;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 1.25rem;
+    }
+
+    .intention-details h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .intention-details p {
+      color: var(--grey-mid);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .tag {
+      background: rgba(30,58,95,.08);
+      color: var(--navy);
+      border-radius: 50px;
+      padding: .35rem .9rem;
+      font-size: .8rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* =========================================================
+       OBJECTIFS
+    ========================================================= */
+    .objectifs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .obj-card {
+      background: var(--white);
+      border: 1.5px solid var(--grey-light);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .obj-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--coral);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .obj-card:hover {
+      border-color: rgba(225,112,85,.3);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .obj-card:hover::after { transform: scaleX(1); }
+
+    .obj-icon {
+      width: 48px; height: 48px;
+      background: rgba(225,112,85,.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .obj-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    /* =========================================================
+       PROGRAMME — ACCORDÉON
+    ========================================================= */
+    .programme {
+      background: var(--pearl);
+    }
+
+    .programme-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .programme-header .section-lead { margin-bottom: 0; }
+
+    .timeline-pill {
+      flex-shrink: 0;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.75rem;
+      text-align: center;
+      min-width: 140px;
+    }
+
+    .timeline-pill .big-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .timeline-pill .big-label {
+      font-size: .8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.7);
+      letter-spacing: .06em;
+    }
+
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .accordion-item {
+      background: var(--white);
+      border: 1.5px solid var(--grey-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow var(--transition);
+    }
+
+    .accordion-item.open {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(30,58,95,.2);
+    }
+
+    .accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background var(--transition);
+    }
+
+    .accordion-btn:hover { background: rgba(30,58,95,.03); }
+
+    .acc-num {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: .8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .accordion-item.open .acc-num { background: var(--navy); }
+
+    .acc-title-group { flex: 1; }
+
+    .acc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .acc-duration {
+      font-size: .8rem;
+      color: var(--grey-mid);
+      font-weight: 600;
+      margin-top: .15rem;
+    }
+
+    .acc-chevron {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--pearl);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .accordion-item.open .acc-chevron {
+      transform: rotate(180deg);
+      background: rgba(225,112,85,.15);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s cubic-bezier(.4,0,.2,1);
+    }
+
+    .accordion-body-inner {
+      padding: 0 1.5rem 1.5rem 4rem;
+      color: var(--grey-mid);
+      font-size: .95rem;
+      line-height: 1.8;
+    }
+
+    .acc-goal {
+      background: rgba(30,58,95,.05);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: .6rem 1rem;
+      margin-bottom: 1rem;
+      font-style: italic;
+      color: var(--navy);
+      font-size: .9rem;
+    }
+
+    .acc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .acc-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+    }
+
+    .acc-list li::before {
+      content: '→';
+      color: var(--coral);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: .05em;
+    }
+
+    /* =========================================================
+       MÉTHODES PÉDAGOGIQUES
+    ========================================================= */
+    .methodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .methode-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      border: 1.5px solid transparent;
+    }
+
+    .methode-card:hover {
+      border-color: var(--coral);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .methode-icon {
+      font-size: 2rem;
+      margin-bottom: .75rem;
+    }
+
+    .methode-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    /* =========================================================
+       RÉSULTATS ATTENDUS
+    ========================================================= */
+    .resultats {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .resultats .section-title { color: var(--white); }
+    .resultats .section-label { color: var(--gold); }
+    .resultats .gold-line { background: var(--coral); }
+
+    .resultats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .resultat-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .resultat-card:hover {
+      background: rgba(255,255,255,.1);
+      transform: translateY(-4px);
+    }
+
+    .resultat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+
+    .resultat-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+
+    .resultat-card p {
+      font-size: .88rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       VIDÉO
+    ========================================================= */
+    .video-section { background: var(--pearl); }
+
+    .video-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .video-placeholder {
+      background: var(--navy);
+      aspect-ratio: 16/9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--white);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(30,58,95,.9), rgba(42,82,152,.85));
+    }
+
+    .play-btn {
+      position: relative;
+      z-index: 1;
+      width: 72px; height: 72px;
+      background: var(--coral);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .video-placeholder:hover .play-btn {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 8px rgba(225,112,85,.25);
+    }
+
+    .video-placeholder p {
+      position: relative;
+      z-index: 1;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: .95rem;
+      color: rgba(255,255,255,.85);
+    }
+
+    /* =========================================================
+       CARTE GOOGLE MAPS
+    ========================================================= */
+    .map-section { background: var(--white); }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .map-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4/3;
+      background: var(--grey-light);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Placeholder carte quand lieu pas encore défini */
+    .map-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      background: linear-gradient(135deg, #e8edf5, #dce4ef);
+      color: var(--grey-mid);
+    }
+
+    .map-placeholder svg { opacity: .4; }
+    .map-placeholder p {
+      font-weight: 600;
+      font-size: .88rem;
+      text-align: center;
+      opacity: .6;
+    }
+
+    .map-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .map-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .map-detail-icon {
+      width: 44px; height: 44px;
+      background: rgba(225,112,85,.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .map-detail-text strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--navy);
+      margin-bottom: .2rem;
+    }
+
+    .map-detail-text span {
+      font-size: .9rem;
+      color: var(--grey-mid);
+    }
+
+    .badge-coming {
+      display: inline-block;
+      background: rgba(201,168,76,.15);
+      border: 1px solid var(--gold);
+      color: #7a5c1e;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: .2rem .7rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: .06em;
+    }
+
+    /* =========================================================
+       TÉLÉCHARGEMENTS
+    ========================================================= */
+    .downloads { background: var(--pearl); }
+
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .dl-card {
+      background: var(--white);
+      border: 1.5px solid var(--grey-light);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      transition: all var(--transition);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .dl-card:hover {
+      border-color: var(--coral);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .dl-icon {
+      width: 52px; height: 52px;
+      background: rgba(225,112,85,.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--coral);
+    }
+
+    .dl-info strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--navy);
+      margin-bottom: .2rem;
+    }
+
+    .dl-info span {
+      font-size: .82rem;
+      color: var(--grey-mid);
+    }
+
+    .dl-arrow {
+      margin-left: auto;
+      color: var(--coral);
+      opacity: 0;
+      transition: opacity var(--transition), transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .dl-card:hover .dl-arrow { opacity: 1; transform: translateX(4px); }
+
+    /* Bouton désactivé */
+    .dl-card.disabled {
+      opacity: .5;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    /* =========================================================
+       FORMATRICE
+    ========================================================= */
+    .formatrice-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .avatar-wrap {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), #2a5298);
+      border: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 3rem;
+      color: var(--white);
+      box-shadow: 0 0 0 8px rgba(201,168,76,.15);
+    }
+
+    .formatrice-info h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: .25rem;
+    }
+
+    .formatrice-role {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--coral);
+      margin-bottom: 1.25rem;
+    }
+
+    .formatrice-bio {
+      color: var(--grey-mid);
+      font-size: .95rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .competences-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .comp-tag {
+      background: rgba(30,58,95,.07);
+      color: var(--navy);
+      border-radius: 50px;
+      padding: .3rem .85rem;
+      font-size: .78rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      border: 1px solid rgba(30,58,95,.12);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: color var(--transition);
+    }
+
+    .contact-link:hover { color: var(--coral); }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    .site-footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,.75);
+      padding: 3rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .footer-brand .logo-text strong { color: var(--white); }
+    .footer-brand .logo-text span { color: rgba(255,255,255,.5); }
+
+    .footer-brand p {
+      margin-top: 1rem;
+      font-size: .88rem;
+      color: rgba(255,255,255,.55);
+      max-width: 360px;
+      line-height: 1.7;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      min-width: 220px;
+    }
+
+    .footer-contact h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .25rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .88rem;
+      color: rgba(255,255,255,.7);
+    }
+
+    .footer-contact-item a {
+      color: rgba(255,255,255,.85);
+      transition: color var(--transition);
+    }
+
+    .footer-contact-item a:hover { color: var(--coral); }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: .8rem;
+      color: rgba(255,255,255,.35);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: .8rem;
+      color: rgba(255,255,255,.45);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* =========================================================
+       ACCESSIBILITÉ & FOCUS
+    ========================================================= */
+    :focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================================
+       ANIMATIONS D'ENTRÉE
+    ========================================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp .6s ease forwards;
+    }
+
+    .fade-up.delay-1 { animation-delay: .15s; }
+    .fade-up.delay-2 { animation-delay: .3s; }
+    .fade-up.delay-3 { animation-delay: .45s; }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px; left: 0; right: 0;
+        background: var(--white);
+        border-bottom: 2px solid var(--pearl);
+        padding: 1.5rem;
+        gap: 1.25rem;
+        box-shadow: var(--shadow-md);
+        z-index: 99;
+      }
+      .hamburger { display: block; }
+
+      .intention-grid,
+      .map-grid,
+      .formatrice-grid,
+      .footer-top { grid-template-columns: 1fr; }
+
+      .formatrice-grid { justify-items: center; text-align: center; }
+      .contact-links { justify-content: center; }
+      .competences-tags { justify-content: center; }
+
+      .footer-contact { min-width: unset; }
+
+      .hero { padding: 4rem 1.25rem 3.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 1.25rem; }
+      .hero h1 { font-size: 1.75rem; }
+      .accordion-body-inner { padding-left: 1.5rem; }
+      .avatar-wrap { width: 120px; height: 120px; font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" role="banner">
+  <div class="nav-inner">
+    <a class="logo-wrap" href="#" aria-label="AGIS-Développement – retour accueil">
+      <!-- Logo SVG inline fidèle à la charte -->
+      <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Corps du A - bleu marine -->
+        <polygon points="50,10 15,85 30,85 50,40 70,85 85,85" fill="#1E3A5F"/>
+        <!-- Barre du A -->
+        <rect x="30" y="62" width="40" height="8" fill="#1E3A5F"/>
+        <!-- Flèche montante corail -->
+        <polygon points="50,5 43,22 50,18 57,22" fill="#E17055"/>
+        <rect x="47" y="16" width="6" height="28" fill="#E17055"/>
+      </svg>
+      <div class="logo-text">
+        <strong>AGIS</strong>
+        <span>Développement</span>
+      </div>
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#intention">Intention</a></li>
+        <li><a href="#objectifs">Objectifs</a></li>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#formatrice">Formatrice</a></li>
+        <li><a href="#telechargements">Documents</a></li>
+        <li><a href="mailto:as.piveteau@agis-developpement.fr" class="btn-nav">S'inscrire</a></li>
+      </ul>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<main id="main-content">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-dots" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-badge fade-up" role="img" aria-label="Atelier collectif — 2 heures">
+        Atelier collectif — 2 heures
+      </div>
+
+      <h1 id="hero-title" class="fade-up delay-1">
+        S'outiller pour<br/>
+        <em>développer son leadership</em>
+      </h1>
+
+      <p class="hero-tagline fade-up delay-2">
+        Passer de la posture de technicien qui fait<br/>
+        à celle de leader qui pilote et donne une direction.
+      </p>
+
+      <div class="hero-meta fade-up delay-2" role="list" aria-label="Informations pratiques">
+        <div class="meta-chip" role="listitem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          2 heures d'atelier
+        </div>
+        <div class="meta-chip" role="listitem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Format collectif
+        </div>
+        <div class="meta-chip" role="listitem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Lieu — À confirmer
+        </div>
+        <div class="meta-chip" role="listitem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Date — À confirmer
+        </div>
+      </div>
+
+      <div class="hero-cta fade-up delay-3">
+        <a href="mailto:as.piveteau@agis-developpement.fr" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          S'inscrire à l'atelier
+        </a>
+        <a href="#programme" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+          Voir le programme
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTENTION PÉDAGOGIQUE ===================== -->
+  <section class="intention" id="intention" aria-labelledby="intention-title">
+    <div class="section-inner">
+      <div class="intention-grid">
+        <div class="intention-quote">
+          <p>Passer de la posture de technicien qui fait à celle de leader qui pilote et donne une direction — c'est le cœur de cette transformation.</p>
+          <p class="quote-author">Intention pédagogique · AGIS-Développement</p>
+        </div>
+        <div class="intention-details">
+          <span class="section-label">Pour qui ?</span>
+          <h2 id="intention-title" class="section-title">Un atelier conçu pour les entrepreneurs</h2>
+          <div class="gold-line" aria-hidden="true"></div>
+          <p>Cet atelier aide les entrepreneurs à <strong>clarifier leur style de leadership</strong> et leur vision afin de mieux mobiliser leurs ressources et leur environnement entrepreneurial.</p>
+          <p>En 2 heures, vous repartez avec des outils concrets, une vision clarifiée et un engagement d'action immédiat.</p>
+          <div class="tag-list" role="list" aria-label="Public visé">
+            <span class="tag" role="listitem">🚀 Entrepreneurs</span>
+            <span class="tag" role="listitem">📈 Dirigeants</span>
+            <span class="tag" role="listitem">💡 Leaders en devenir</span>
+            <span class="tag" role="listitem">🔧 Techniciens en transition</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OBJECTIFS ===================== -->
+  <section id="objectifs" aria-labelledby="objectifs-title">
+    <div class="section-inner">
+      <span class="section-label">Ce que vous apprendrez</span>
+      <h2 id="objectifs-title" class="section-title">Objectifs pédagogiques</h2>
+      <div class="gold-line" aria-hidden="true"></div>
+      <p class="section-lead">À l'issue de l'atelier, vous serez capable de maîtriser 4 compétences clés de leadership entrepreneurial.</p>
+
+      <div class="objectifs-grid" role="list">
+        <div class="obj-card" role="listitem">
+          <div class="obj-icon" aria-hidden="true">🔀</div>
+          <h3>Distinguer les postures technicien / leader entrepreneur</h3>
+        </div>
+        <div class="obj-card" role="listitem">
+          <div class="obj-icon" aria-hidden="true">🧭</div>
+          <h3>Identifier votre style de leadership naturel</h3>
+        </div>
+        <div class="obj-card" role="listitem">
+          <div class="obj-icon" aria-hidden="true">🎯</div>
+          <h3>Clarifier une vision entrepreneuriale inspirante</h3>
+        </div>
+        <div class="obj-card" role="listitem">
+          <div class="obj-icon" aria-hidden="true">🛠️</div>
+          <h3>Utiliser un outil simple de pilotage entrepreneurial</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROGRAMME ===================== -->
+  <section class="programme" id="programme" aria-labelledby="programme-title">
+    <div class="section-inner">
+      <div class="programme-header">
+        <div>
+          <span class="section-label">Déroulé pédagogique</span>
+          <h2 id="programme-title" class="section-title">Programme de l'atelier</h2>
+          <div class="gold-line" aria-hidden="true"></div>
+          <p class="section-lead">6 séquences progressives, de l'introspection à l'engagement d'action.</p>
+        </div>
+        <div class="timeline-pill" aria-label="Durée totale : 2 heures">
+          <div class="big-num" aria-hidden="true">2h</div>
+          <div class="big-label">Durée totale</div>
+        </div>
+      </div>
+
+      <div class="accordion" role="list" aria-label="Modules du programme">
+
+        <!-- MODULE 1 -->
+        <div class="accordion-item" role="listitem">
+          <button class="accordion-btn" aria-expanded="false" aria-controls="acc-body-1" id="acc-btn-1">
+            <span class="acc-num" aria-hidden="true">01</span>
+            <div class="acc-title-group">
+              <div class="acc-title">Brise-glace — L'entrepreneur que je veux devenir</div>
+              <div class="acc-duration">⏱ 10 minutes</div>
+            </div>
+            <div class="acc-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body" id="acc-body-1" role="region" aria-labelledby="acc-btn-1">
+            <div class="accordion-body-inner">
+              <div class="acc-goal">🎯 Objectif : amorcer la réflexion sur la vision entrepreneuriale</div>
+              <p><strong>Exercice dynamique :</strong> Chaque participant complète la phrase&nbsp;:</p>
+              <p style="font-family:'Playfair Display',serif;font-style:italic;color:var(--navy);margin:1rem 0;padding-left:1rem;border-left:3px solid var(--coral);">"Dans 3 ans, je veux que mon entreprise soit reconnue pour…"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 2 -->
+        <div class="accordion-item" role="listitem">
+          <button class="accordion-btn" aria-expanded="false" aria-controls="acc-body-2" id="acc-btn-2">
+            <span class="acc-num" aria-hidden="true">02</span>
+            <div class="acc-title-group">
+              <div class="acc-title">Déclic — Technicien ou leader ?</div>
+              <div class="acc-duration">⏱ 20 minutes</div>
+            </div>
+            <div class="acc-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body" id="acc-body-2" role="region" aria-labelledby="acc-btn-2">
+            <div class="accordion-body-inner">
+              <div class="acc-goal">🎯 Prendre conscience de la différence entre faire fonctionner l'activité et piloter l'entreprise</div>
+              <p><strong>Mini atelier interactif :</strong> Identifier vos activités en 3 colonnes.</p>
+              <ul class="acc-list" style="margin:.75rem 0;">
+                <li>Ce que je <strong>fais</strong></li>
+                <li>Ce que je <strong>décide</strong></li>
+                <li>Ce que je <strong>délègue</strong></li>
+              </ul>
+              <p><strong>Débrief collectif</strong> autour des deux postures clés.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 3 -->
+        <div class="accordion-item" role="listitem">
+          <button class="accordion-btn" aria-expanded="false" aria-controls="acc-body-3" id="acc-btn-3">
+            <span class="acc-num" aria-hidden="true">03</span>
+            <div class="acc-title-group">
+              <div class="acc-title">Identifier son style de leadership</div>
+              <div class="acc-duration">⏱ 35 minutes</div>
+            </div>
+            <div class="acc-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body" id="acc-body-3" role="region" aria-labelledby="acc-btn-3">
+            <div class="accordion-body-inner">
+              <div class="acc-goal">🎯 Connaître ses forces, ses réflexes et ses zones de progression</div>
+              <p><strong>Auto-diagnostic rapide</strong> inspiré des travaux sur les styles de leadership.</p>
+              <p style="margin:.5rem 0;"><strong>Travail individuel puis échange en binômes :</strong></p>
+              <ul class="acc-list">
+                <li>Vos forces de leader</li>
+                <li>Vos réflexes en situation de tension</li>
+                <li>Vos zones de progression</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 4 -->
+        <div class="accordion-item" role="listitem">
+          <button class="accordion-btn" aria-expanded="false" aria-controls="acc-body-4" id="acc-btn-4">
+            <span class="acc-num" aria-hidden="true">04</span>
+            <div class="acc-title-group">
+              <div class="acc-title">Clarifier sa vision entrepreneuriale</div>
+              <div class="acc-duration">⏱ 35 minutes</div>
+            </div>
+            <div class="acc-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body" id="acc-body-4" role="region" aria-labelledby="acc-btn-4">
+            <div class="accordion-body-inner">
+              <div class="acc-goal">🎯 Formuler une vision claire, un impact et une valeur ajoutée</div>
+              <p><strong>Exercice guidé : Vision – Impact – Valeur</strong></p>
+              <ul class="acc-list" style="margin:.75rem 0;">
+                <li>La <strong>vision</strong> de votre projet</li>
+                <li>La <strong>valeur</strong> que vous voulez apporter</li>
+                <li>L'<strong>impact</strong> recherché</li>
+              </ul>
+              <p>Partage volontaire en groupe.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 5 -->
+        <div class="accordion-item" role="listitem">
+          <button class="accordion-btn" aria-expanded="false" aria-controls="acc-body-5" id="acc-btn-5">
+            <span class="acc-num" aria-hidden="true">05</span>
+            <div class="acc-title-group">
+              <div class="acc-title">La Boussole entrepreneuriale — Outil de pilotage</div>
+              <div class="acc-duration">⏱ 15 minutes</div>
+            </div>
+            <div class="acc-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body" id="acc-body-5" role="region" aria-labelledby="acc-btn-5">
+            <div class="accordion-body-inner">
+              <div class="acc-goal">🎯 Repartir avec un outil simple et immédiatement activable</div>
+              <p><strong>Présentation de la Boussole entrepreneuriale</strong> — 4 questions clés :</p>
+              <ul class="acc-list" style="margin:.75rem 0;">
+                <li>Où vais-je ?</li>
+                <li>Pourquoi ?</li>
+                <li>Quelle est ma priorité du moment ?</li>
+                <li>Quel premier pas aujourd'hui ?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 6 -->
+        <div class="accordion-item" role="listitem">
+          <button class="accordion-btn" aria-expanded="false" aria-controls="acc-body-6" id="acc-btn-6">
+            <span class="acc-num" aria-hidden="true">06</span>
+            <div class="acc-title-group">
+              <div class="acc-title">Plan d'action — Mon engagement de leader</div>
+              <div class="acc-duration">⏱ 5 minutes</div>
+            </div>
+            <div class="acc-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="accordion-body" id="acc-body-6" role="region" aria-labelledby="acc-btn-6">
+            <div class="accordion-body-inner">
+              <div class="acc-goal">🎯 Transformer la prise de conscience en décision concrète</div>
+              <p>Chaque participant écrit&nbsp;:</p>
+              <p style="font-family:'Playfair Display',serif;font-style:italic;color:var(--navy);margin:1rem 0;padding-left:1rem;border-left:3px solid var(--coral);">"Une décision de leader à prendre cette semaine."</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /accordion -->
+    </div>
+  </section>
+
+  <!-- ===================== MÉTHODES ===================== -->
+  <section id="methodes" aria-labelledby="methodes-title">
+    <div class="section-inner">
+      <span class="section-label">Comment ?</span>
+      <h2 id="methodes-title" class="section-title">Méthodes pédagogiques</h2>
+      <div class="gold-line" aria-hidden="true"></div>
+      <p class="section-lead">Une pédagogie active et expérientielle, ancrée dans les principes de l'andragogie et du coaching professionnel.</p>
+
+      <div class="methodes-grid" role="list">
+        <div class="methode-card" role="listitem">
+          <div class="methode-icon" aria-hidden="true">🎓</div>
+          <h3>Pédagogie expérientielle</h3>
+        </div>
+        <div class="methode-card" role="listitem">
+          <div class="methode-icon" aria-hidden="true">🪞</div>
+          <h3>Introspection guidée</h3>
+        </div>
+        <div class="methode-card" role="listitem">
+          <div class="methode-icon" aria-hidden="true">🤝</div>
+          <h3>Échanges entre pairs</h3>
+        </div>
+        <div class="methode-card" role="listitem">
+          <div class="methode-icon" aria-hidden="true">🧰</div>
+          <h3>Outils de coaching entrepreneurial</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RÉSULTATS ===================== -->
+  <section class="resultats" id="resultats" aria-labelledby="resultats-title">
+    <div class="section-inner">
+      <span class="section-label">Vous repartez avec</span>
+      <h2 id="resultats-title" class="section-title">Résultats attendus</h2>
+      <div class="gold-line" aria-hidden="true"></div>
+
+      <div class="resultats-grid" role="list">
+        <div class="resultat-card" role="listitem">
+          <div class="resultat-num" aria-hidden="true">01</div>
+          <h3>Une vision clarifiée</h3>
+          <p>Vous savez où vous allez et pourquoi, avec des mots qui vous ressemblent.</p>
+        </div>
+        <div class="resultat-card" role="listitem">
+          <div class="resultat-num" aria-hidden="true">02</div>
+          <h3>Une posture de leader renforcée</h3>
+          <p>Vous avez identifié votre style naturel et vos leviers de progression.</p>
+        </div>
+        <div class="resultat-card" role="listitem">
+          <div class="resultat-num" aria-hidden="true">03</div>
+          <h3>Un outil de pilotage concret</h3>
+          <p>La Boussole entrepreneuriale est immédiatement applicable dans votre quotidien.</p>
+        </div>
+        <div class="resultat-card" role="listitem">
+          <div class="resultat-num" aria-hidden="true">04</div>
+          <h3>Un engagement d'action</h3>
+          <p>Une décision de leader à prendre cette semaine — écrite, signée, engagée.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIDÉO ===================== -->
+  <section class="video-section" id="video" aria-labelledby="video-title">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2.5rem;">
+        <span class="section-label">Mot de la formatrice</span>
+        <h2 id="video-title" class="section-title">Découvrez l'atelier en vidéo</h2>
+        <div class="gold-line" style="margin:1rem auto 0;" aria-hidden="true"></div>
+      </div>
+
+      <div class="video-wrap">
+        <!-- Remplacer l'attribut src par l'URL embed YouTube définitive -->
+        <!-- Ex: https://www.youtube.com/embed/VOTRE_ID_VIDEO -->
+        <div class="video-placeholder" role="img" aria-label="Aperçu vidéo de présentation — lien à venir">
+          <div class="play-btn" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p>Vidéo de présentation — à venir</p>
+          <p style="font-size:.8rem;color:rgba(255,255,255,.5);">Le lien YouTube sera intégré ici</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CARTE / LIEU ===================== -->
+  <section class="map-section" id="lieu" aria-labelledby="lieu-title">
+    <div class="section-inner">
+      <div class="map-grid">
+        <div>
+          <span class="section-label">Informations pratiques</span>
+          <h2 id="lieu-title" class="section-title">Lieu & Date</h2>
+          <div class="gold-line" aria-hidden="true"></div>
+
+          <div class="map-info">
+            <div class="map-detail">
+              <div class="map-detail-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E17055" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="map-detail-text">
+                <strong>Date de l'atelier</strong>
+                <span><span class="badge-coming">À confirmer</span></span>
+              </div>
+            </div>
+
+            <div class="map-detail">
+              <div class="map-detail-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E17055" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="map-detail-text">
+                <strong>Adresse</strong>
+                <span><span class="badge-coming">À confirmer</span></span>
+              </div>
+            </div>
+
+            <div class="map-detail">
+              <div class="map-detail-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E17055" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+              </div>
+              <div class="map-detail-text">
+                <strong>Durée</strong>
+                <span>2 heures — Atelier collectif</span>
+              </div>
+            </div>
+
+            <div class="map-detail">
+              <div class="map-detail-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E17055" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13.6a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 18v3"/></svg>
+              </div>
+              <div class="map-detail-text">
+                <strong>Contact pour s'inscrire</strong>
+                <a href="mailto:as.piveteau@agis-developpement.fr" style="color:var(--coral);font-weight:700;">as.piveteau@agis-developpement.fr</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-frame" aria-label="Carte du lieu — adresse à confirmer">
+          <!-- Remplacer par iframe Google Maps quand l'adresse est confirmée -->
+          <!-- <iframe src="https://www.google.com/maps/embed?pb=..." loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Lieu de la formation"></iframe> -->
+          <div class="map-placeholder" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#636E72" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>Carte disponible<br/>dès confirmation du lieu</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FORMATRICE ===================== -->
+  <section id="formatrice" style="background:var(--pearl);" aria-labelledby="formatrice-title">
+    <div class="section-inner">
+      <span class="section-label">Votre formatrice</span>
+      <h2 id="formatrice-title" class="section-title">Anne-Sophie Piveteau</h2>
+      <div class="gold-line" aria-hidden="true"></div>
+
+      <div class="formatrice-grid">
+        <div class="avatar-wrap" aria-label="Initiales Anne-Sophie Piveteau" role="img">ASP</div>
+        <div class="formatrice-info">
+          <p class="formatrice-role">Fondatrice · Coach · Formatrice · Mentor</p>
+          <p class="formatrice-bio">
+            Consultante en mentorat, formatrice en management, leadership et communication comportementale, coach professionnelle certifiée et ingénieure pédagogique. J'accompagne dirigeants, managers et équipes dans le développement de leur leadership, de leurs compétences relationnelles et de leur performance collective.
+          </p>
+          <p class="formatrice-bio">
+            Mon approche allie rigueur, énergie et humanisme — avec une forte orientation solutions. Formée à la PNL, certifiée DISC, ancrée dans la culture du feedback et de la responsabilisation.
+          </p>
+          <div class="competences-tags" role="list" aria-label="Domaines d'expertise">
+            <span class="comp-tag" role="listitem">Leadership</span>
+            <span class="comp-tag" role="listitem">Mentorat</span>
+            <span class="comp-tag" role="listitem">Coaching professionnel</span>
+            <span class="comp-tag" role="listitem">PNL</span>
+            <span class="comp-tag" role="listitem">Certifiée DISC</span>
+            <span class="comp-tag" role="listitem">Ingénierie pédagogique</span>
+            <span class="comp-tag" role="listitem">Management</span>
+            <span class="comp-tag" role="listitem">Communication comportementale</span>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:as.piveteau@agis-developpement.fr" aria-label="Envoyer un email à Anne-Sophie Piveteau">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              as.piveteau@agis-developpement.fr
+            </a>
+            <a class="contact-link" href="tel:+33698878585" aria-label="Appeler Anne-Sophie Piveteau">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13.6a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 18v3"/></svg>
+              +33 6 98 87 85 85
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TÉLÉCHARGEMENTS ===================== -->
+  <section class="downloads" id="telechargements" aria-labelledby="dl-title">
+    <div class="section-inner">
+      <span class="section-label">Ressources</span>
+      <h2 id="dl-title" class="section-title">Documents à télécharger</h2>
+      <div class="gold-line" aria-hidden="true"></div>
+      <p class="section-lead">Tous les documents utiles à votre préparation et à votre suivi de formation.</p>
+
+      <div class="downloads-grid">
+        <a href="programme.pdf" class="dl-card" download aria-label="Télécharger le programme de la formation (PDF)">
+          <div class="dl-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+          </div>
+          <div class="dl-info">
+            <strong>Programme de la formation</strong>
+            <span>PDF · Déroulé complet et objectifs</span>
+          </div>
+          <div class="dl-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+        </a>
+
+        <span class="dl-card disabled" role="note" aria-label="Livret stagiaire — disponible prochainement">
+          <div class="dl-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="dl-info">
+            <strong>Livret stagiaire</strong>
+            <span>PDF · Disponible prochainement</span>
+          </div>
+          <div class="dl-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-wrap" style="pointer-events:none;">
+          <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="50,10 15,85 30,85 50,40 70,85 85,85" fill="rgba(255,255,255,0.9)"/>
+            <rect x="30" y="62" width="40" height="8" fill="rgba(255,255,255,0.9)"/>
+            <polygon points="50,5 43,22 50,18 57,22" fill="#E17055"/>
+            <rect x="47" y="16" width="6" height="28" fill="#E17055"/>
+          </svg>
+          <div class="logo-text">
+            <strong>AGIS</strong>
+            <span>Développement</span>
+          </div>
+        </div>
+        <p>Révéler les ressources, accélérer les apprentissages, faire grandir les talents.<br/>
+        <em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);">Révélez. Agissez. Réussissez.</em></p>
+      </div>
+
+      <address class="footer-contact" style="font-style:normal;">
+        <h3>Contact</h3>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Anne-Sophie Piveteau
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:as.piveteau@agis-developpement.fr">as.piveteau@agis-developpement.fr</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13.6a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 18v3"/></svg>
+          <a href="tel:+33698878585">+33 6 98 87 85 85</a>
+        </div>
+      </address>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 AGIS-Développement · Tous droits réservés</p>
+      <nav aria-label="Liens légaux">
+        <ul class="footer-links" role="list">
+          <li><a href="#accessibilite" id="accessibilite">Accessibilité & Inclusion</a></li>
+          <li><a href="#" aria-label="Politique de référent handicap — page à créer">Référent Handicap</a></li>
+          <li><a href="#" aria-label="Mentions légales — page à créer">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Politique d'inclusion & gestion du handicap -->
+    <div style="margin-top:1.5rem;padding:1.25rem 1.5rem;background:rgba(255,255,255,.05);border-radius:var(--radius);border-left:3px solid var(--gold);" role="note" aria-label="Politique d'accessibilité">
+      <p style="font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7;">
+        <strong style="color:var(--gold);font-family:'Montserrat',sans-serif;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;">Accessibilité & Politique d'inclusion</strong><br/>
+        AGIS-Développement s'engage à accueillir tous les participants dans les meilleures conditions, y compris les personnes en situation de handicap. Pour toute demande d'adaptation pédagogique ou logistique, merci de contacter directement votre référente : 
+        <a href="mailto:as.piveteau@agis-developpement.fr" style="color:var(--gold);">as.piveteau@agis-developpement.fr</a> — 
+        <a href="tel:+33698878585" style="color:var(--gold);">+33 6 98 87 85 85</a>.
+        <br/><em style="color:rgba(255,255,255,.35);">Page dédiée à la politique handicap en cours de création.</em>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  // --- Hamburger menu ---
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('nav-links');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    hamburger.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+  });
+
+  // Fermer le menu au clic sur un lien
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // --- Accordéon ---
+  document.querySelectorAll('.accordion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item   = btn.closest('.accordion-item');
+      const body   = item.querySelector('.accordion-body');
+      const isOpen = item.classList.contains('open');
+
+      // Fermer tous les autres
+      document.querySelectorAll('.accordion-item.open').forEach(openItem => {
+        openItem.classList.remove('open');
+        openItem.querySelector('.accordion-btn').setAttribute('aria-expanded', 'false');
+        openItem.querySelector('.accordion-body').style.maxHeight = '0';
+      });
+
+      // Ouvrir ou fermer l'item cliqué
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // --- Intersection Observer : animations au scroll ---
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.obj-card, .methode-card, .resultat-card, .dl-card, .accordion-item').forEach(el => {
+    el.style.opacity  = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
